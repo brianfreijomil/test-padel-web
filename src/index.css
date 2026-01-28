@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Punto de Oro - World Padel Tour inspired design system */
+
+@layer base {
+  :root {
+    /* Core brand - WPT Blue tones */
+    --background: 210 20% 98%;
+    --foreground: 215 50% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 50% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 50% 12%;
+
+    /* Primary: Deep ocean blue */
+    --primary: 210 85% 25%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Bright cyan/celeste */
+    --secondary: 195 90% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted: Soft blue-gray */
+    --muted: 210 20% 94%;
+    --muted-foreground: 215 20% 45%;
+
+    /* Accent: Turquoise pop */
+    --accent: 185 75% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    /* Borders and inputs */
+    --border: 210 25% 88%;
+    --input: 210 25% 88%;
+    --ring: 210 85% 35%;
+
+    --radius: 0.75rem;
+
+    /* Sidebar */
+    --sidebar-background: 215 50% 8%;
+    --sidebar-foreground: 210 20% 94%;
+    --sidebar-primary: 195 90% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 45% 15%;
+    --sidebar-accent-foreground: 210 20% 94%;
+    --sidebar-border: 215 40% 18%;
+    --sidebar-ring: 195 90% 50%;
+
+    /* Custom colors */
+    --gold: 45 95% 55%;
+    --gold-foreground: 0 0% 10%;
+    --success: 142 72% 40%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 10%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(210 85% 25%) 0%, hsl(195 90% 40%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsla(210 85% 15% / 0.9) 0%, hsla(195 80% 30% / 0.7) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(210 20% 97%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(45 95% 55%) 0%, hsl(35 90% 50%) 100%);
+  }
+
+  .dark {
+    --background: 215 50% 6%;
+    --foreground: 210 20% 94%;
+
+    --card: 215 45% 10%;
+    --card-foreground: 210 20% 94%;
+
+    --popover: 215 45% 10%;
+    --popover-foreground: 210 20% 94%;
+
+    --primary: 195 90% 50%;
+    --primary-foreground: 215 50% 8%;
+
+    --secondary: 210 70% 35%;
+    --secondary-foreground: 210 20% 94%;
+
+    --muted: 215 40% 15%;
+    --muted-foreground: 210 15% 60%;
+
+    --accent: 185 70% 50%;
+    --accent-foreground: 215 50% 8%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 40% 18%;
+    --input: 215 40% 18%;
+    --ring: 195 90% 50%;
+
+    --sidebar-background: 215 55% 5%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 195 90% 50%;
+    --sidebar-primary-foreground: 215 50% 8%;
+    --sidebar-accent: 215 45% 12%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 215 40% 12%;
+    --sidebar-ring: 195 90% 50%;
+
+    /* Dark mode gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(210 70% 30%) 0%, hsl(195 85% 45%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsla(215 50% 5% / 0.95) 0%, hsla(210 60% 15% / 0.8) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(215 45% 12%) 0%, hsl(215 50% 8%) 100%);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Bebas Neue', sans-serif;
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-gold {
+    background: var(--gradient-gold);
+  }
+
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glass {
+    @apply backdrop-blur-md bg-white/10 border border-white/20;
+  }
+
+  .glass-dark {
+    @apply backdrop-blur-md bg-black/20 border border-white/10;
+  }
+
+  /* Bracket connector lines */
+  .bracket-line-right::after {
+    content: '';
+    position: absolute;
+    right: -1rem;
+    top: 50%;
+    width: 1rem;
+    height: 2px;
+    background: hsl(var(--border));
+  }
+
+  .bracket-line-left::before {
+    content: '';
+    position: absolute;
+    left: -1rem;
+    top: 50%;
+    width: 1rem;
+    height: 2px;
+    background: hsl(var(--border));
+  }
+}
